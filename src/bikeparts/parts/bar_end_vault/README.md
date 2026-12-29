@@ -52,7 +52,7 @@ Part 5 of the [bikeparts](https://github.com/neuropathogens/bikeparts) library �
 |---|---|---|---|---|---|
 | `body` | 1 | PETG | 24.0 × 24.0 × 50.8 | 7 g | 42m 18s |
 | `cap` | 1 | PETG | 23.9 × 24.0 × 7.3 | 2 g | 11m 39s |
-| `wedge_nut` | 1 | PETG | 16.5 × 16.5 × 15.4 | 2 g | 15m 41s |
+| `wedge_nut` | 1 | PETG | 16.5 × 16.5 × 22.4 | 3 g | 22m 48s |
 | `wedge_slot` | 1 | PETG | 15.2 × 16.5 × 15.4 | 2 g | 11m 53s |
 
 Grams and time from the PrusaSlicer CLI with the profiles above on a generic, conservatively-tuned 220 mm printer; fast printers will be quicker.
@@ -67,61 +67,59 @@ uv run build --part bar_end_vault     # → out/bar_end_vault/<preset>/<body>.st
 
 ## Hardware
 
-- 1 × M5 × 30 socket head cap screw (ISO 4762)
-- 1 × M5 hex nut (ISO 4032)
-- 1 × M5 plain washer, Ø10 (ISO 7089 / DIN 125-A)
+- 1 × M5 × 40 socket head cap screw (ISO 4762)
+- 1 × M5 brass heat-set insert (M5 × 9.5 class, e.g. Ruthex RX-M5x9.5) — installed with a soldering iron
+- 1 × **M6** plain washer, Ø12 × 1.6 (ISO 7089 / DIN 125-A) — the wider face keeps the floor's bearing stress inside the safety factor; an M5 washer does not
 
 ## Assembly
 
-1. Press the M5 nut into the hex pocket on the flat end of `wedge_nut`.
+1. Melt the M5 heat-set insert into the hole on the flat end of `wedge_nut` with a soldering iron (~230 °C for PETG), flush with the face, straight.
 2. Drop the washer and bolt into the body's core so the bolt pokes out of the inboard end.
 3. Slide `wedge_slot` sideways onto the bolt (it has an open notch), flat face against the body. Thread the bolt into `wedge_nut` with its slope facing `wedge_slot`: the two slopes mate into one cylinder.
 4. Turn the bolt until the stack holds together but is still the tube's diameter.
 5. Slide the plug into the bar until the cone seats on the bar end.
-6. Tighten with a long-arm 4 mm hex key through the core to 0.5 N·m — snug, fingertip force on a short hex key. The wedges slide apart and lock against the bar wall. More torque does not hold better; it crushes the plastic.
+6. Tighten with a long-arm 4 mm hex key through the core to 0.3 N·m — just past snug: hold the key's long arm and turn with your fingertips until the plug won't twist in the bar. The wedges slide apart and lock against the bar wall. More torque does not hold better; it crushes the plastic.
 7. Fill the core (tubeless plugs, a reamer, a quick link) and twist the cap on a quarter turn until it clicks past the detent.
 
 ## Presets
 
-<details open><summary><b>id-17-19.5</b> — 13 g</summary>
+<details open><summary><b>id-17-19.5</b> — 14 g</summary>
 
 | | |
 |---|---|
 | Fits bar inner diameter | 17–19.5 mm |
-| Insertion depth | 62.5 mm (body 40 + wedge stack 22.5) |
+| Insertion depth | 69.5 mm (body 40 + wedge stack 29.5) |
 | Storage core | Ø13.3 × 41 mm (above the bolt head) |
-| Bolt torque | 0.5 N·m (preload ≈ 500 N) |
-| Hand check at design torque | washer punch-through 3.2 MPa (SF 3.5); nut pull-through 2.8 MPa (SF 4.0); allowable 11.2 MPa (unverified PETG values) |
-| Hand check at Gate 3 over-torque (+25 %) | SF 2.8 floor, 3.2 nut |
+| Bolt torque | 0.3 N·m (preload ≈ 300 N) |
+| Hand check at design torque | washer punch-through 1.6 MPa (SF 7.1); insert pull-out 1.6 MPa (SF 7.2); allowable 11.2 MPa (unverified PETG values) |
+| Hand check at Gate 3 over-torque (+25 %) | SF 5.7 floor, 5.7 insert |
 
 | Body | Qty | Size (mm) | Filament | Time |
 |---|---|---|---|---|
 | `body` | 1 | 24.0 × 24.0 × 50.8 | 7 g | 42m 18s |
 | `cap` | 1 | 23.9 × 24.0 × 7.3 | 2 g | 11m 39s |
-| `wedge_nut` | 1 | 16.5 × 16.5 × 15.4 | 2 g | 15m 41s |
+| `wedge_nut` | 1 | 16.5 × 16.5 × 22.4 | 3 g | 22m 48s |
 | `wedge_slot` | 1 | 15.2 × 16.5 × 15.4 | 2 g | 11m 53s |
 
 </details>
 
-<details><summary><b>id-19-21.5</b> — 15 g</summary>
+<details><summary><b>id-19-21.5</b> — 16 g</summary>
 
 | | |
 |---|---|
 | Fits bar inner diameter | 19–21.5 mm |
-| Insertion depth | 64.5 mm (body 40 + wedge stack 24.5) |
+| Insertion depth | 71.5 mm (body 40 + wedge stack 31.5) |
 | Storage core | Ø15.3 × 41 mm (above the bolt head) |
-| Bolt torque | 0.5 N·m (preload ≈ 500 N) |
-| Hand check at design torque | washer punch-through 3.2 MPa (SF 3.5); nut pull-through 2.4 MPa (SF 4.7); allowable 11.2 MPa (unverified PETG values) |
-| Hand check at Gate 3 over-torque (+25 %) | SF 2.8 floor, 3.7 nut |
+| Bolt torque | 0.3 N·m (preload ≈ 300 N) |
+| Hand check at design torque | washer punch-through 1.6 MPa (SF 7.1); insert pull-out 1.6 MPa (SF 7.2); allowable 11.2 MPa (unverified PETG values) |
+| Hand check at Gate 3 over-torque (+25 %) | SF 5.7 floor, 5.7 insert |
 
 | Body | Qty | Size (mm) | Filament | Time |
 |---|---|---|---|---|
 | `body` | 1 | 26.0 × 26.0 × 50.8 | 8 g | 49m 20s |
 | `cap` | 1 | 26.0 × 26.0 × 7.3 | 2 g | 12m 35s |
-| `wedge_nut` | 1 | 18.5 × 18.5 × 16.9 | 2 g | 17m 46s |
+| `wedge_nut` | 1 | 18.5 × 18.5 × 23.9 | 4 g | 26m 35s |
 | `wedge_slot` | 1 | 17.4 × 18.5 × 16.9 | 2 g | 14m 36s |
-
-Hardware: 1 × M5 × 35 socket head cap screw (ISO 4762); 1 × M5 hex nut (ISO 4032); 1 × M5 plain washer, Ø10 (ISO 7089 / DIN 125-A)
 
 </details>
 
@@ -130,7 +128,7 @@ Hardware: 1 × M5 × 35 socket head cap screw (ISO 4762); 1 × M5 hex nut (ISO 4
 | Gate | Status |
 |---|---|
 | 1 — automated geometry checks | ✅ all presets pass (table below) |
-| 2 — FEA | Gate 2 applies (part 5). FEA pipeline is Phase 3 and has not run. The hand check in the facts table covers bolt preload only; impact on the bar end is untested. |
+| 2 — FEA | required — run `uv run fea` |
 | 3 — physical test | **Not yet tested.** Results will go in [`test-reports/bar_end_vault/`](../../../../test-reports). |
 
 ### Gate 1 results
@@ -160,7 +158,7 @@ Print in the recommended material with the `profiles/`. Paint-mark every bolt he
 ## Assumptions to verify
 
 - Bar ends are round inside and 17–21.5 mm across; internal routing ports sit deeper than ~70 mm.
-- 0.5 N·m (≈ 500 N preload, ~150 N friction at μ ≈ 0.3) is enough to hold the plug; Gate 3 tests will confirm.
+- 0.3 N·m (≈ 300 N preload, ~180 N of friction grip at μ ≈ 0.3) is enough to hold the plug; Gate 3 tests will confirm.
 - The cap detent (bump 0.1 mm taller than the lug's play) gives a click on a printer close to the default tolerances; tune `detent_interference` if the cap is too loose or too stiff.
 
 Material strengths in `core/materials.py` are typical values, not your filament's datasheet, until someone enters and verifies them.
